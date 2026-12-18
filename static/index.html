@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Workflows Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.07), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.07), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .dot.mock { background: var(--amber); }
+
+    /* Pattern Selector Rail */
+    .pattern-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pattern-btn {
+      position: relative;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pattern-btn:hover {
+      border-color: #a5b4fc;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pattern-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.25);
+    }
+
+    .pattern-num {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pattern-btn.foundation .pattern-num {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .pattern-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .pattern-tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Main Split Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Explainer box for teachers */
+    .explainer {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: #334155;
+    }
+
+    .explainer strong { color: var(--text); }
+
+    /* Presets */
+    .preset-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    textarea {
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      resize: vertical;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-soft); }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Right Stage: Live Flow Architecture Canvas */
+    .canvas-box {
+      background:
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      background-color: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .canvas-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .flow-lanes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .node {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 120px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.28s ease;
+    }
+
+    .node.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.35);
+    }
+
+    .node.done {
+      border-color: var(--emerald);
+      background: #ecfdf5;
+    }
+
+    .node.dim {
+      opacity: 0.45;
+    }
+
+    .node-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .node-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .gate-diamond {
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-soft);
+      color: #92400e;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Score Meter for Evaluator-Optimizer */
+    .score-strip {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      flex: 1;
+      min-width: 140px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      transition: width 0.4s ease;
+    }
+
+    /* Banner & Answer */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .status-banner.live {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-banner.mock {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .answer-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .answer-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .answer-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .answer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      border: 1px solid #c7d2fe;
+      background: #ffffff;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: var(--primary-soft); }
+
+    /* Rendered Markdown */
+    .md-body h1, .md-body h2, .md-body h3, .md-body h4 {
+      margin: 12px 0 6px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .md-body h1 { font-size: 1.08rem; }
+    .md-body h2 { font-size: 1rem; }
+    .md-body h3 { font-size: 0.94rem; color: var(--primary); }
+    .md-body h4 { font-size: 0.88rem; }
+    .md-body p { margin: 6px 0; }
+    .md-body ul, .md-body ol { margin: 6px 0 8px 18px; padding: 0; }
+    .md-body li { margin: 3px 0; }
+    .md-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 12px 0;
+    }
+    .md-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .md-body pre {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .md-body pre code {
+      background: transparent;
+      color: #0f172a;
+      padding: 0;
+    }
+    .md-table-wrap {
+      overflow-x: auto;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .md-body th, .md-body td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .md-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: #334155;
+    }
+    .md-body tr:last-child td { border-bottom: none; }
+
+    /* Step Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeSlide 0.28s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-badge.gate {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .step-toggle {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .step-toggle:hover { background: var(--primary-soft); }
+
+    .step-body {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .step-body.collapsed {
+      max-height: 110px;
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    }
+
+    details.json-drawer {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+    }
+
+    details.json-drawer summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #1e293b;
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">AW</div>
+        <div>
+          <h1>Agentic Workflows Studio</h1>
+          <p>Interactive Visual Lab · 5 Core Patterns + Augmented LLM</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill" id="mode-pill"><span class="dot"></span><span>Connecting...</span></div>
+        <div class="pill" id="latency-pill">Latency: —</div>
+      </div>
+    </header>
+
+    <section class="pattern-rail" id="pattern-rail"></section>
+
+    <div class="studio-grid">
+      <!-- Left Control Panel -->
+      <aside class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="wf-title">1. Prompt Chaining</h2>
+        </div>
+
+        <div class="explainer" id="wf-explainer"></div>
+
+        <span class="preset-label">Quick Demo Prompts</span>
+        <div class="preset-chips" id="preset-chips"></div>
+
+        <span class="preset-label">Your Input Prompt</span>
+        <textarea id="prompt" rows="4"></textarea>
+
+        <div class="actions">
+          <button class="btn-primary" id="run-btn" onclick="runWorkflow()">Run Workflow</button>
+          <button class="btn-ghost" id="replay-btn" onclick="replayAnimation()" disabled>Replay Flow</button>
+        </div>
+      </aside>
+
+      <!-- Right Visual Canvas & Output -->
+      <main class="card">
+        <div class="canvas-box">
+          <div class="canvas-label">
+            <span>Live Architecture Flow</span>
+            <span id="flow-state-label" style="color: var(--primary);">Ready</span>
+          </div>
+          <div id="flow-diagram"></div>
+        </div>
+
+        <div id="result-area">
+          <div style="color: var(--muted); font-size: 0.9rem; padding: 12px 4px;">
+            Choose a workflow above, pick a preset or write your own prompt, and click <strong>Run Workflow</strong> to watch the architecture execute step-by-step.
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const WORKFLOWS = [
+      {
+        id: "prompt_chaining",
+        num: "Pattern 1",
+        name: "Prompt Chaining",
+        tag: "Sequential steps + quality gates",
+        when: "Use when a big task breaks cleanly into fixed stages (e.g. Plan → Draft → Polish).",
+        analogy: "Like an assembly line with quality checkpoints between stations.",
+        presets: [
+          { label: "Python Tracker", text: "Design a student attendance tracker in Python." },
+          { label: "Study Plan", text: "Create a 4-week study plan for learning FastAPI and SQL." }
+        ]
+      },
+      {
+        id: "routing",
+        num: "Pattern 2",
+        name: "Routing",
+        tag: "Classify input → specialist",
+        when: "Use when different inputs need completely different tools, prompts, or expertise.",
+        analogy: "Like a hospital triage desk sending patients to the right specialist.",
+        presets: [
+          { label: "Coding Bug", text: "Debug a Python API error in my login route." },
+          { label: "Research", text: "Compare SQL vs NoSQL architecture tradeoffs for a web app." },
+          { label: "Billing", text: "How do I download my monthly invoice and refund?" },
+          { label: "Unclear Input", text: "hi" }
+        ]
+      },
+      {
+        id: "parallelization",
+        num: "Pattern 3",
+        name: "Parallelization",
+        tag: "Run subtasks simultaneously",
+        when: "Use when subtasks are independent so running them together cuts waiting time.",
+        analogy: "Like 3 reviewers reading different chapters of a book at the same time.",
+        presets: [
+          { label: "Cloud Hosting", text: "Evaluate cloud hosting options for a student web project." },
+          { label: "EV Adoption", text: "Analyze pros, risks, and rollout steps for campus EV charging." }
+        ]
+      },
+      {
+        id: "orchestrator_workers",
+        num: "Pattern 4",
+        name: "Orchestrator-Workers",
+        tag: "Manager splits → workers → merge",
+        when: "Use when subtasks cannot be hardcoded upfront and a manager must delegate dynamically.",
+        analogy: "Like a project manager assigning tasks to Researcher, Architect, and Tester.",
+        presets: [
+          { label: "Library App", text: "Build a college library book lending web app." },
+          { label: "AI Chatbot", text: "Design a campus helpdesk chatbot for exam schedules." }
+        ]
+      },
+      {
+        id: "evaluator_optimizer",
+        num: "Pattern 5",
+        name: "Evaluator-Optimizer",
+        tag: "Draft → score → refine loop",
+        when: "Use when output quality improves significantly through critique and iterative refinement.",
+        analogy: "Like a writer submitting drafts to an editor until the score hits 8/10+.",
+        presets: [
+          { label: "REST API Guide", text: "Write a clear explanation of REST APIs for beginners." },
+          { label: "Pitch Summary", text: "Write a crisp 3-sentence pitch for an AI study assistant." }
+        ]
+      },
+      {
+        id: "augmented_llm",
+        num: "Foundation",
+        name: "Augmented LLM",
+        tag: "Docs + Tools + Memory",
+        when: "The base block powering agents: combines an LLM with retrieval, tools, and memory.",
+        analogy: "Like giving a student an open textbook, calculator, and notebook.",
+        presets: [
+          { label: "Ask About Patterns", text: "How does prompt chaining use quality checks?" },
+          { label: "Memory Follow-up", text: "Summarize parallelization and orchestrator workers." }
+        ]
+      }
+    ];
+
+    let active = WORKFLOWS[0];
+    let lastRunData = null;
+
+    function renderRail() {
+      const rail = document.getElementById("pattern-rail");
+      rail.innerHTML = WORKFLOWS.map(w => `
+        <button type="button" class="pattern-btn ${w.id === active.id ? "active" : ""} ${w.num === "Foundation" ? "foundation" : ""}" onclick="selectWorkflow('${w.id}')">
+          <span class="pattern-num">${w.num}</span>
+          <div class="pattern-name">${w.name}</div>
+          <div class="pattern-tag">${w.tag}</div>
+        </button>
+      `).join("");
+
+      document.getElementById("wf-title").textContent = `${active.num}: ${active.name}`;
+      document.getElementById("wf-explainer").innerHTML = `
+        <div><strong>When to use:</strong> ${active.when}</div>
+        <div style="margin-top:4px;"><strong>Analogy:</strong> ${active.analogy}</div>
+      `;
+      document.getElementById("preset-chips").innerHTML = active.presets.map((p, idx) => `
+        <button type="button" class="chip" onclick="usePreset(${idx})">${p.label}</button>
+      `).join("");
+      document.getElementById("prompt").value = active.presets[0].text;
+      renderDiagram(null, -1);
+    }
+
+    function usePreset(idx) {
+      document.getElementById("prompt").value = active.presets[idx].text;
+    }
+
+    function selectWorkflow(id) {
+      active = WORKFLOWS.find(w => w.id === id);
+      lastRunData = null;
+      document.getElementById("replay-btn").disabled = true;
+      document.getElementById("flow-state-label").textContent = "Ready";
+      document.getElementById("result-area").innerHTML = `
+        <div style="color: var(--muted); font-size: 0.9rem; padding: 12px 4px;">
+          Choose a preset or enter a prompt, then click <strong>Run Workflow</strong>.
+        </div>`;
+      renderRail();
+    }
+
+    function nodeCls(phaseIdx, currentIdx) {
+      if (currentIdx < 0) return "node";
+      if (phaseIdx < currentIdx) return "node done";
+      if (phaseIdx === currentIdx) return "node active";
+      return "node";
+    }
+
+    function renderDiagram(data, stepPhase) {
+      const box = document.getElementById("flow-diagram");
+      const id = active.id;
+
+      if (id === "prompt_chaining") {
+        box.innerHTML = `
+          <div class="flow-row">
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Stage 1</div><div class="node-title">Plan</div></div>
+            <span class="arrow">→</span>
+            <span class="gate-diamond">Gate 1</span>
+            <span class="arrow">→</span>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Stage 2</div><div class="node-title">Draft</div></div>
+            <span class="arrow">→</span>
+            <span class="gate-diamond">Gate 2</span>
+            <span class="arrow">→</span>
+            <div class="${nodeCls(2, stepPhase)}"><div class="node-kicker">Stage 3</div><div class="node-title">Polish</div></div>
+          </div>`;
+      } else if (id === "routing") {
+        const chosen = data?.data?.route;
+        const branches = [
+          { key: "coding_specialist", label: "Coding Specialist" },
+          { key: "research_specialist", label: "Research Specialist" },
+          { key: "billing_specialist", label: "Billing Specialist" },
+          { key: "general_qa", label: "General / Fallback" }
+        ];
+        box.innerHTML = `
+          <div class="flow-row">
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Classifier</div><div class="node-title">Route Intent</div></div>
+            <span class="arrow">→</span>
+            <div style="font-size:0.8rem; color:var(--muted);">${chosen ? `Selected: <strong>${chosen}</strong>` : "Picks 1 specialist"}</div>
+          </div>
+          <div class="flow-lanes">
+            ${branches.map(b => {
+              const isChosen = chosen && (chosen === b.key || (chosen === "clarification_needed" && b.key === "general_qa"));
+              const cls = !chosen ? "node" : (isChosen ? (stepPhase >= 1 ? "node done" : "node active") : "node dim");
+              return `<div class="${cls}"><div class="node-kicker">Branch</div><div class="node-title">${b.label}</div></div>`;
+            }).join("")}
+          </div>`;
+      } else if (id === "parallelization") {
+        box.innerHTML = `
+          <div class="flow-row">
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Fan-Out</div><div class="node-title">asyncio.gather()</div></div>
+          </div>
+          <div class="flow-lanes">
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Worker A</div><div class="node-title">Pros & Benefits</div></div>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Worker B</div><div class="node-title">Risks & Edges</div></div>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Worker C</div><div class="node-title">Implementation</div></div>
+          </div>
+          <div class="flow-row" style="margin-top:10px;">
+            <span class="arrow">↓</span>
+            <div class="${nodeCls(2, stepPhase)}"><div class="node-kicker">Fan-In</div><div class="node-title">Merge Results</div></div>
+          </div>`;
+      } else if (id === "orchestrator_workers") {
+        box.innerHTML = `
+          <div class="flow-row">
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Manager</div><div class="node-title">Orchestrator Planner</div></div>
+            <span class="arrow">→</span>
+            <span style="font-size:0.8rem; color:var(--muted);">Dynamic Delegation</span>
+          </div>
+          <div class="flow-lanes">
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Worker 1</div><div class="node-title">Researcher</div></div>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Worker 2</div><div class="node-title">Architect</div></div>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Worker 3</div><div class="node-title">Tester</div></div>
+          </div>
+          <div class="flow-row" style="margin-top:10px;">
+            <span class="arrow">↓</span>
+            <div class="${nodeCls(2, stepPhase)}"><div class="node-kicker">Manager</div><div class="node-title">Synthesize Final</div></div>
+          </div>`;
+      } else if (id === "evaluator_optimizer") {
+        const iters = data?.data?.iterations || [];
+        box.innerHTML = `
+          <div class="flow-row">
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Loop</div><div class="node-title">Generator / Optimizer</div></div>
+            <span class="arrow">⇄</span>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Check</div><div class="node-title">Evaluator (Goal ≥ 8/10)</div></div>
+            <span class="arrow">→</span>
+            <div class="${nodeCls(2, stepPhase)}"><div class="node-kicker">Exit</div><div class="node-title">Accepted Draft</div></div>
+          </div>
+          ${iters.length ? `
+            <div class="score-strip">
+              ${iters.map(it => `
+                <div class="score-pill">
+                  <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700;">
+                    <span>Iteration ${it.iteration}</span>
+                    <span style="color:${it.passed ? 'var(--emerald)' : 'var(--amber)'};">${it.score}/10</span>
+                  </div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:${it.score * 10}%;"></div></div>
+                </div>
+              `).join("")}
+            </div>` : ""}`;
+      } else {
+        box.innerHTML = `
+          <div class="flow-lanes">
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Retrieval</div><div class="node-title">Knowledge Docs</div></div>
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">Tools</div><div class="node-title">Word Stats & Topics</div></div>
+            <div class="${nodeCls(0, stepPhase)}"><div class="node-kicker">State</div><div class="node-title">Session Memory</div></div>
+          </div>
+          <div class="flow-row" style="margin-top:10px;">
+            <span class="arrow">↓</span>
+            <div class="${nodeCls(1, stepPhase)}"><div class="node-kicker">Core</div><div class="node-title">Augmented LLM Answer</div></div>
+          </div>`;
+      }
+    }
+
+    async function animateFlow(data) {
+      const label = document.getElementById("flow-state-label");
+      for (let p = 0; p <= 3; p++) {
+        label.textContent = p < 3 ? `Executing step ${p + 1}...` : "Completed";
+        renderDiagram(data, p);
+        if (p < 3) await new Promise(r => setTimeout(r, 260));
+      }
+    }
+
+    async function replayAnimation() {
+      if (!lastRunData) return;
+      await animateFlow(lastRunData);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return s;
+    }
+
+    function renderMarkdown(raw) {
+      if (!raw) return "";
+      const text = String(raw).replace(/\r\n/g, "\n");
+
+      // Split fenced code blocks so we don't format inside them
+      const parts = text.split(/(```[\s\S]*?```)/g);
+      return parts.map(part => {
+        if (part.startsWith("```") && part.endsWith("```")) {
+          const inner = part.slice(3, -3).replace(/^[a-zA-Z0-9_-]+\n/, "");
+          return `<pre><code>${escapeHtml(inner)}</code></pre>`;
+        }
+
+        const lines = part.split("\n");
+        const out = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) { i++; continue; }
+
+          if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+            out.push("<hr>");
+            i++;
+            continue;
+          }
+
+          const hMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
+          if (hMatch) {
+            const lvl = hMatch[1].length;
+            out.push(`<h${lvl}>${formatInline(hMatch[2])}</h${lvl}>`);
+            i++;
+            continue;
+          }
+
+          // Markdown table detection
+          if (trimmed.startsWith("|") && i + 1 < lines.length && /^\|\s*[-:| ]+\|$/.test(lines[i + 1].trim())) {
+            const parseRow = (rowStr) =>
+              rowStr.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+            const headers = parseRow(trimmed);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].trim().startsWith("|")) {
+              rows.push(parseRow(lines[i]));
+              i++;
+            }
+            const thead = `<thead><tr>${headers.map(h => `<th>${formatInline(h)}</th>`).join("")}</tr></thead>`;
+            const tbody = `<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${formatInline(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+            out.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+            continue;
+          }
+
+          // Bullet list
+          if (/^[-*•]\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+              items.push(`<li>${formatInline(lines[i].trim().replace(/^[-*•]\s+/, ""))}</li>`);
+              i++;
+            }
+            out.push(`<ul>${items.join("")}</ul>`);
+            continue;
+          }
+
+          // Numbered list
+          if (/^\d+\.\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+              items.push(`<li>${formatInline(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+              i++;
+            }
+            out.push(`<ol>${items.join("")}</ol>`);
+            continue;
+          }
+
+          // Paragraph
+          const para = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(#{1,4}\s+|[-*•]\s+|\d+\.\s+|-{3,}|\|)/.test(lines[i].trim())
+          ) {
+            para.push(formatInline(lines[i].trim()));
+            i++;
+          }
+          out.push(`<p>${para.join("<br>")}</p>`);
+        }
+
+        return out.join("");
+      }).join("");
+    }
+
+    function toggleStep(idx) {
+      const el = document.getElementById(`step-body-${idx}`);
+      const btn = document.getElementById(`step-btn-${idx}`);
+      if (!el || !btn) return;
+      const isCollapsed = el.classList.toggle("collapsed");
+      btn.textContent = isCollapsed ? "Expand" : "Collapse";
+    }
+
+    function copyFinal() {
+      if (!lastRunData?.final_answer) return;
+      navigator.clipboard?.writeText(lastRunData.final_answer);
+      const btn = document.getElementById("copy-final-btn");
+      if (btn) {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+      }
+    }
+
+    async function runWorkflow() {
+      const btn = document.getElementById("run-btn");
+      const replayBtn = document.getElementById("replay-btn");
+      const out = document.getElementById("result-area");
+      const prompt = document.getElementById("prompt").value.trim();
+      if (!prompt) return;
+
+      btn.disabled = true;
+      replayBtn.disabled = true;
+      btn.textContent = "Running...";
+      document.getElementById("flow-state-label").textContent = "Dispatching...";
+      renderDiagram(null, 0);
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ workflow: active.id, prompt })
+        });
+        const data = await res.json();
+        const elapsed = Math.round(performance.now() - t0);
+        document.getElementById("latency-pill").textContent = `Latency: ${elapsed} ms`;
+
+        lastRunData = data;
+        replayBtn.disabled = false;
+        await animateFlow(data);
+
+        const banner = data.used_mock
+          ? `<div class="status-banner mock">
+               <span>Local Demo Mode${data.llm_error ? " (API fallback active)" : ""}</span>
+               <span style="font-weight:500; font-size:0.75rem;">${data.llm_error ? "Tip: clear GEMINI_API_KEY in .env to hide API fallback errors" : "Zero API key needed"}</span>
+             </div>`
+          : `<div class="status-banner live">
+               <span>Live AI Response (${data.mode})</span>
+               <span>Validated</span>
+             </div>`;
+
+        const stepsHtml = (data.steps || []).map((s, idx) => {
+          const isGate = /gate|check|evaluator/i.test(s.step);
+          const isLong = String(s.detail || "").length > 260;
+          return `
+            <div class="step-item" style="animation-delay:${idx * 60}ms;">
+              <div class="step-badge ${isGate ? "gate" : ""}">${isGate ? "✓" : idx + 1}</div>
+              <div>
+                <div class="step-head">
+                  <span>${escapeHtml(s.step)}</span>
+                  ${isLong ? `<button type="button" class="step-toggle" id="step-btn-${idx}" onclick="toggleStep(${idx})">Expand</button>` : ""}
+                </div>
+                <div class="step-body md-body ${isLong ? "collapsed" : ""}" id="step-body-${idx}">${renderMarkdown(s.detail)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        out.innerHTML = `
+          ${banner}
+          <div class="answer-card">
+            <div class="answer-head">
+              <h3>Final Synthesized Output</h3>
+              <button type="button" class="copy-btn" id="copy-final-btn" onclick="copyFinal()">Copy</button>
+            </div>
+            <div class="answer-text md-body">${renderMarkdown(data.final_answer)}</div>
+          </div>
+          <div class="timeline">${stepsHtml}</div>
+          <details class="json-drawer">
+            <summary>Inspect Raw Structured Output (JSON)</summary>
+            <pre>${escapeHtml(JSON.stringify(data.data, null, 2))}</pre>
+          </details>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div style="color:#dc2626; font-weight:600;">Error: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Workflow";
+      }
+    }
+
+    fetch("/api/info")
+      .then(r => r.json())
+      .then(d => {
+        const isMock = d.mode === "mock-local";
+        document.getElementById("mode-pill").innerHTML = `
+          <span class="dot ${isMock ? "mock" : ""}"></span>
+          <span>Engine: ${isMock ? "Local Demo (No Key Needed)" : d.mode}</span>`;
+      })
+      .catch(() => {
+        document.getElementById("mode-pill").innerHTML = `<span class="dot mock"></span><span>Offline</span>`;
+      });
+
+    renderRail();
+  </script>
+</body>
+</html>
